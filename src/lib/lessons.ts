@@ -41,11 +41,11 @@ export const KASRA_WORDS: Word[] = kasraRaw.map(([ar, u, tr, en], i) => ({
 // The Three Short Sounds bank, exactly as supplied (IDs 201+).
 const threeRaw: [string, string, string][] = [
   ["قَلَمُ", "qalamu", "Pen"], ["قَمَرُ", "qamaru", "Moon"], ["مَلِكُ", "maliku", "King"], ["جَبَلُ", "jabalu", "Mountain"],
-  ["رَجَلُ", "rajalu", "Man"], ["شَجَرُ", "shajaru", "Trees"], ["ثَمَرُ", "thamaru", "Fruit"], ["حَمَلُ", "hamalu", "Lamb"],
+  ["رَجُلُ", "rajulu", "Man"], ["شَجَرُ", "shajaru", "Trees"], ["ثَمَرُ", "thamaru", "Fruit"], ["حَمَلُ", "hamalu", "Lamb"],
   ["خَشَبُ", "khashabu", "Wood"], ["ذَهَبُ", "dhahabu", "Gold"], ["زَهَرُ", "zaharu", "Flowers"], ["سَمَكُ", "samaku", "Fish"],
   ["طَبَقُ", "tabaqu", "Plate / Dish"], ["بَلَدُ", "baladu", "Country / Town"], ["وَلَدُ", "waladu", "Boy / Child"], ["عَلَمُ", "'alamu", "Flag"],
   ["كَبِدُ", "kabidu", "Liver"], ["كَتِفُ", "katifu", "Shoulder"], ["فَخِذُ", "fakhidhu", "Thigh"], ["أَثَرُ", "atharu", "Trace / Effect"],
-  ["قَدَمُ", "qadamu", "Foot"], ["بَقَرُ", "baqaru", "Cattle / Cows"], ["حَجَرُ", "hajaru", "Stone"], ["عَنَبُ", "'anabu", "Grapes"],
+  ["قَدَمُ", "qadamu", "Foot"], ["بَقَرُ", "baqaru", "Cattle / Cows"], ["حَجَرُ", "hajaru", "Stone"], ["عِنَبُ", "'inabu", "Grapes"],
   ["مَطَرُ", "mataru", "Rain"], ["نَهَرُ", "naharu", "River"], ["وَطَنُ", "watanu", "Homeland"], ["غَنَمُ", "ghanamu", "Sheep / Goats"],
   ["عَسَلُ", "'asalu", "Honey"], ["بَصَلُ", "basalu", "Onion"],
 ];

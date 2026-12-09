@@ -7,7 +7,7 @@ import { WORDS } from "@/lib/words";
 
 describe("Three Short Sounds unit", () => {
   it("contains the 30 supplied words with exact tashkeel", () => {
-    expect(THREE_WORDS.map(w => w.ar)).toEqual("قَلَمُ قَمَرُ مَلِكُ جَبَلُ رَجَلُ شَجَرُ ثَمَرُ حَمَلُ خَشَبُ ذَهَبُ زَهَرُ سَمَكُ طَبَقُ بَلَدُ وَلَدُ عَلَمُ كَبِدُ كَتِفُ فَخِذُ أَثَرُ قَدَمُ بَقَرُ حَجَرُ عَنَبُ مَطَرُ نَهَرُ وَطَنُ غَنَمُ عَسَلُ بَصَلُ".split(" "));
+    expect(THREE_WORDS.map(w => w.ar)).toEqual("قَلَمُ قَمَرُ مَلِكُ جَبَلُ رَجُلُ شَجَرُ ثَمَرُ حَمَلُ خَشَبُ ذَهَبُ زَهَرُ سَمَكُ طَبَقُ بَلَدُ وَلَدُ عَلَمُ كَبِدُ كَتِفُ فَخِذُ أَثَرُ قَدَمُ بَقَرُ حَجَرُ عِنَبُ مَطَرُ نَهَرُ وَطَنُ غَنَمُ عَسَلُ بَصَلُ".split(" "));
   });
   it("splits every word into three sound units, own picture and word recording", () => {
     for (const w of THREE_WORDS) {

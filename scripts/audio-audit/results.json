@@ -1244,5 +1244,54 @@
   "ok": true,
   "heard": [],
   "brief": "tanween: short vowel + clear final n"
+ },
+ "u-0644-064e": {
+  "text": "لَ",
+  "kind": "u",
+  "ok": true,
+  "heard": [],
+  "brief": "soft"
+ },
+ "u-0645-064e": {
+  "text": "مَ",
+  "kind": "u",
+  "ok": true,
+  "heard": [],
+  "brief": "soft"
+ },
+ "w-0631-064e-062c-064f-0644-064f": {
+  "text": "رَجُلُ",
+  "kind": "w",
+  "ok": true,
+  "heard": [],
+  "brief": "word: soft, clear, no emphasis"
+ },
+ "w-0639-0650-0646-064e-0628-064f": {
+  "text": "عِنَبُ",
+  "kind": "w",
+  "ok": true,
+  "heard": [],
+  "brief": "word: soft, clear, no emphasis"
+ },
+ "w-0639-064e-0633-064e-0644-064f": {
+  "text": "عَسَلُ",
+  "kind": "w",
+  "ok": true,
+  "heard": [],
+  "brief": "word: soft, clear, no emphasis"
+ },
+ "w-0634-064e-062c-064e-0631-064f": {
+  "text": "شَجَرُ",
+  "kind": "w",
+  "ok": true,
+  "heard": [],
+  "brief": "word: soft, clear, no emphasis"
+ },
+ "w-0628-064e-0642-064e-0631-064f": {
+  "text": "بَقَرُ",
+  "kind": "w",
+  "ok": true,
+  "heard": [],
+  "brief": "word: soft, clear, no emphasis"
  }
 }
