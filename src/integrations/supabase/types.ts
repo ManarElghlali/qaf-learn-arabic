@@ -25,6 +25,7 @@ export type Database = {
           succeeded: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           blocked_budget?: number
           day: string
@@ -52,6 +53,7 @@ export type Database = {
           count: number
           day: string
         }
+        ComputedFields: never
         Insert: {
           count?: number
           day?: string
@@ -70,6 +72,7 @@ export type Database = {
           lifetime: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           day?: string
           day_count?: number
@@ -92,6 +95,7 @@ export type Database = {
           day: string
           ip_hash: string
         }
+        ComputedFields: never
         Insert: {
           count?: number
           day?: string
@@ -110,6 +114,7 @@ export type Database = {
           day: string
           ip_hash: string
         }
+        ComputedFields: never
         Insert: {
           count?: number
           day?: string
@@ -145,6 +150,7 @@ export type Database = {
           reserve_credits_per_check: number
           usd_per_credit: number
         }
+        ComputedFields: never
         Insert: {
           active_timeout_seconds?: number
           ai_daily_budget_usd?: number
@@ -197,6 +203,7 @@ export type Database = {
           device_id: string
           period_start: string
         }
+        ComputedFields: never
         Insert: {
           count?: number
           device_id: string
@@ -228,6 +235,7 @@ export type Database = {
           status: string
           word: string
         }
+        ComputedFields: never
         Insert: {
           attempts?: number
           created_at?: string
@@ -272,6 +280,7 @@ export type Database = {
           moved_at: string
           original_transaction_id: string
         }
+        ComputedFields: never
         Insert: {
           device_id: string
           moved_at?: string
@@ -294,6 +303,7 @@ export type Database = {
           product_id: string
           verified_at: string
         }
+        ComputedFields: never
         Insert: {
           device_id: string
           original_transaction_id: string
@@ -323,6 +333,7 @@ export type Database = {
           platform: string
           stage: string
         }
+        ComputedFields: never
         Insert: {
           code: string
           created_at?: string
@@ -354,11 +365,12 @@ export type Database = {
           spent_usd: number | null
           succeeded: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
     }
     Functions: {
-      ai_spend_report: { Args: never; Returns: Json }
+      ai_spend_report: { Args: Record<PropertyKey, never>; Returns: Json }
       begin_check: {
         Args: { _device: string; _ip: string; _request: string; _word: string }
         Returns: Json
@@ -407,7 +419,7 @@ export type Database = {
         }
         Returns: undefined
       }
-      prune_check_data: { Args: never; Returns: undefined }
+      prune_check_data: { Args: Record<PropertyKey, never>; Returns: undefined }
       record_receipt_diagnostic: {
         Args: {
           _code: string
@@ -422,7 +434,7 @@ export type Database = {
         Returns: undefined
       }
       revoke_entitlement: { Args: { _original: string }; Returns: undefined }
-      settle_stale_checks: { Args: never; Returns: number }
+      settle_stale_checks: { Args: Record<PropertyKey, never>; Returns: number }
     }
     Enums: {
       [_ in never]: never
