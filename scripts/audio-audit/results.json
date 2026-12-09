@@ -80,7 +80,8 @@
   "text": "رَ",
   "kind": "u",
   "ok": true,
-  "heard": []
+  "heard": [],
+  "brief": "soft"
  },
  "u-0646-064e": {
   "text": "نَ",
@@ -382,12 +383,9 @@
  "u-0623-0652": {
   "text": "أْ",
   "kind": "u",
-  "ok": false,
-  "heard": [
-   "أَ",
-   "أَهْ",
-   "أَدْ"
-  ]
+  "ok": true,
+  "heard": [],
+  "brief": "emphasised sukoon"
  },
  "u-062b-0650-064a": {
   "text": "ثِي",
@@ -1067,5 +1065,89 @@
    "ظَ",
    "وَ"
   ]
+ },
+ "u-0623-0650": {
+  "text": "أِ",
+  "kind": "u",
+  "ok": true,
+  "heard": [],
+  "brief": "soft"
+ },
+ "u-0628-0652": {
+  "text": "بْ",
+  "kind": "u",
+  "ok": true,
+  "heard": [],
+  "brief": "emphasised sukoon"
+ },
+ "u-062c-0652": {
+  "text": "جْ",
+  "kind": "u",
+  "ok": true,
+  "heard": [],
+  "brief": "emphasised sukoon"
+ },
+ "u-062d-0652": {
+  "text": "حْ",
+  "kind": "u",
+  "ok": true,
+  "heard": [],
+  "brief": "emphasised sukoon"
+ },
+ "u-062f-0652": {
+  "text": "دْ",
+  "kind": "u",
+  "ok": true,
+  "heard": [],
+  "brief": "emphasised sukoon"
+ },
+ "u-0631-064f": {
+  "text": "رُ",
+  "kind": "u",
+  "ok": true,
+  "heard": [],
+  "brief": "soft"
+ },
+ "u-0633-064e": {
+  "text": "سَ",
+  "kind": "u",
+  "ok": true,
+  "heard": [],
+  "brief": "soft"
+ },
+ "u-0634-064e": {
+  "text": "شَ",
+  "kind": "u",
+  "ok": true,
+  "heard": [],
+  "brief": "soft"
+ },
+ "u-0635-064e": {
+  "text": "صَ",
+  "kind": "u",
+  "ok": true,
+  "heard": [],
+  "brief": "soft"
+ },
+ "u-0635-0650": {
+  "text": "صِ",
+  "kind": "u",
+  "ok": true,
+  "heard": [],
+  "brief": "soft"
+ },
+ "u-0636-0652": {
+  "text": "ضْ",
+  "kind": "u",
+  "ok": true,
+  "heard": [],
+  "brief": "emphasised sukoon"
+ },
+ "u-0642-0652": {
+  "text": "قْ",
+  "kind": "u",
+  "ok": true,
+  "heard": [],
+  "brief": "emphasised sukoon"
  }
 }

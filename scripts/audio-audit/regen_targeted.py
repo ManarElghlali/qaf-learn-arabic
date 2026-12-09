@@ -1,0 +1,53 @@
+# Targeted re-record of owner-flagged unit clips with a delivery brief (soft / emphasised).
+# Usage: python3 regen_targeted.py  -> accepted takes land in /tmp/audit-soft/<key>.mp3 for inspection before install.
+# Same voice, model and two-listener acceptance as regen.py. Never list the owner's own shaddah recordings here.
+import json,base64,os,requests,subprocess,re,sys,concurrent.futures as cf,time
+K=os.environ['LOVABLE_API_KEY'];N='/tmp/audit-soft';os.makedirs(N,exist_ok=True)
+key=lambda s:'-'.join(format(ord(c),'04x') for c in s)
+SOFT="Short vowel only: short and crisp, not stretched, not the letter name. Deliver it softly and gently in a calm, relaxed, natural voice at normal volume: no emphasis, no stress, no force, not loud, not harsh, not exaggerated."
+SUK="Sukoon: the consonant alone, with no vowel at all before or after it. Articulate the consonant itself clearly and with firm emphasis so a child hears exactly which letter it is, in a calm, soft, pleasant voice (not shouted). For ق ب ج د a brief crisp release (qalqalah) is right, but never a full vowel."
+T=[(t,SOFT) for t in "رَ سَ شَ صَ رُ أِ صِ".split()]+[(t,SUK) for t in "أْ بْ جْ حْ دْ ضْ قْ".split()]
+if len(sys.argv)>1: T=[x for x in T if x[0] in sys.argv[1:]]
+SYS=("You are a strict Arabic phonetics reviewer auditing a children's reading app. You get a short teacher recording and the exact isolated Arabic sound it must say (letter + mark). Report what you hear in fully vowelled Arabic, then judge: exact consonant (correct makhraj, e.g. ص vs س, ض vs د, ق vs ك), exact vowel or sukoon, nothing extra (no letter name, no extra syllable, no cut-off). "
+     "Sukoon = the consonant alone with no vowel; a brief qalqalah release on ق ط ب ج د is correct and is NOT a vowel, and a very short neutral onset needed to make a stop audible is acceptable only if no clear vowel is heard. Also judge delivery against the brief given. match=true only if both pronunciation and delivery are right.")
+SC={"type":"object","additionalProperties":False,"required":["heard","match","issues"],"properties":{"heard":{"type":"string"},"match":{"type":"boolean"},"issues":{"type":"string"}}}
+def vol(f):
+  o=subprocess.run(['ffmpeg','-hide_banner','-i',f,'-af','volumedetect','-f','null','-'],capture_output=True,text=True).stderr
+  return float(re.search(r'mean_volume: ([-0-9.]+)',o).group(1)),float(re.search(r'max_volume: ([-0-9.]+)',o).group(1))
+def tts(t,rule,a):
+  p=f"Say only this one isolated Arabic sound, once, like a calm female teacher. Do not say the letter's name or any other words. {rule} Sound: {t}"
+  x=requests.post("https://ai.gateway.lovable.dev/v1/audio/speech",headers={"Authorization":"Bearer "+K},json={"model":"google/gemini-3.1-flash-tts-preview","stream_format":"audio","contents":[{"role":"user","parts":[{"text":p}]}],"generationConfig":{"responseModalities":["AUDIO"],"speechConfig":{"voiceConfig":{"prebuiltVoiceConfig":{"voiceName":"Kore"}}}}},timeout=150)
+  if x.status_code==402: raise SystemExit('credits')
+  if x.status_code!=200: return None
+  w=f"{N}/raw-{key(t)}-{a}.wav";m=w[:-4]+".trim.wav";o=f"{N}/take-{key(t)}-{a}.mp3";open(w,'wb').write(x.content)
+  subprocess.run(['ffmpeg','-y','-loglevel','error','-i',w,'-af','silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05,areverse,silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.08,areverse','-ac','1',m])
+  try: mean,mx=vol(m)
+  except Exception: return None
+  g=min(-17.3-mean,-1.5-mx)  # match the existing clips' average level without clipping
+  subprocess.run(['ffmpeg','-y','-loglevel','error','-i',m,'-af',f'volume={g:.1f}dB,adelay=40,apad=pad_dur=0.08','-ac','1','-b:a','64k',o]);return o
+def review(m,t,rule,f):
+  b=base64.b64encode(open(f,'rb').read()).decode()
+  for a in range(3):
+    try:
+      x=requests.post("https://ai.gateway.lovable.dev/v1/chat/completions",headers={"Authorization":"Bearer "+K},json={"model":m,"messages":[{"role":"system","content":SYS},{"role":"user","content":[{"type":"text","text":f"Expected sound: {t}\nDelivery brief: {rule}"},{"type":"input_audio","input_audio":{"data":b,"format":"mp3"}}]}],"response_format":{"type":"json_schema","json_schema":{"name":"a","strict":True,"schema":SC}}},timeout=150)
+      if x.status_code==402: raise SystemExit('credits')
+      if x.status_code==200: return json.loads(x.json()['choices'][0]['message']['content'])
+    except SystemExit: raise
+    except Exception: pass
+    time.sleep(3)
+  return {"match":False,"heard":"","issues":"review failed"}
+def go(it):
+  t,rule=it;out={"text":t,"ok":False,"tries":[]}
+  for a in range(int(os.environ.get('TRIES','5'))):
+    f=tts(t,rule,a)
+    if not f: out["tries"].append("tts failed"); continue
+    v=review("google/gemini-3.1-pro-preview",t,rule,f)
+    if v['match']: v2=review("google/gemini-3.8-flash",t,rule,f)
+    else: v2=None
+    if v['match'] and v2['match']:
+      os.replace(f,f"{N}/u-{key(t)}.mp3"); out["ok"]=True; out["take"]=a; break
+    out["tries"].append((v2 or v)['heard']+" | "+(v2 or v)['issues'][:120])
+  return out
+with cf.ThreadPoolExecutor(7) as ex: R=list(ex.map(go,T))
+json.dump(R,open(N+'/report.json','w'),ensure_ascii=False,indent=1)
+for r in R: print(r['text'],'OK take %d'%r['take'] if r['ok'] else 'FAILED',*([] if r['ok'] else r['tries']),sep='\n   ' if not r['ok'] else ' ')
