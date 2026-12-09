@@ -81,10 +81,12 @@ export async function refreshAccess(): Promise<Access> {
   try { pass = localStorage.getItem(PASS_KEY); } catch { /* ignore */ }
   const ok = await checkPass(pass, await deviceIdLazy());
   state = { ...state, loaded: true, premium: !!ok, exp: ok?.exp ?? null };
-  // Lovable preview only: the dev server opens every lesson so the owner can review content.
-  // import.meta.env.DEV is the literal `false` in every production build (published site, iOS, Android),
-  // so the bundler deletes this branch entirely. Never gate it on anything a real build could switch on.
-  if (import.meta.env.DEV && import.meta.env.MODE !== "test") {
+  // Lovable preview only: every lesson opens so the owner can review content.
+  // The editor preview is either the dev server (DEV) or a `vite build --mode development` bundle;
+  // the published site and the iOS/Android apps are built in production mode, where both checks are
+  // compile-time `false` and the bundler deletes this branch. Never gate it on anything a real build
+  // or a user could switch on (no runtime flag, URL, hostname or remote setting).
+  if ((import.meta.env.DEV || import.meta.env.MODE === "development") && import.meta.env.MODE !== "test") {
     console.info("[qaf] preview-only premium unlock");
     state = { ...state, premium: true };
   }
