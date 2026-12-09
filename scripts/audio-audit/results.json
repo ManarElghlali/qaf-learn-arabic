@@ -1149,5 +1149,95 @@
   "ok": true,
   "heard": [],
   "brief": "emphasised sukoon"
+ },
+ "u-062b-064e-0627": {
+  "text": "ثَا",
+  "kind": "u",
+  "ok": true,
+  "brief": "long"
+ },
+ "u-062f-064e-0627": {
+  "text": "دَا",
+  "kind": "u",
+  "ok": true,
+  "brief": "long"
+ },
+ "u-0639-064e-0627": {
+  "text": "عَا",
+  "kind": "u",
+  "ok": true,
+  "brief": "long"
+ },
+ "u-064a-064e-0627": {
+  "text": "يَا",
+  "kind": "u",
+  "ok": true,
+  "brief": "long"
+ },
+ "u-0630-064e-0627": {
+  "text": "ذَا",
+  "kind": "u",
+  "ok": true,
+  "brief": "long"
+ },
+ "u-0641-064f-0648": {
+  "text": "فُو",
+  "kind": "u",
+  "ok": true,
+  "brief": "long"
+ },
+ "u-0643-064f-0648": {
+  "text": "كُو",
+  "kind": "u",
+  "ok": true,
+  "brief": "long"
+ },
+ "u-064a-064f-0648": {
+  "text": "يُو",
+  "kind": "u",
+  "ok": true,
+  "brief": "long"
+ },
+ "u-0628-064f-0648": {
+  "text": "بُو",
+  "kind": "u",
+  "ok": true,
+  "brief": "long"
+ },
+ "u-062b-064f-0648": {
+  "text": "ثُو",
+  "kind": "u",
+  "ok": true,
+  "brief": "long"
+ },
+ "u-0634-064f-0648": {
+  "text": "شُو",
+  "kind": "u",
+  "ok": true,
+  "brief": "long"
+ },
+ "u-062c-0650-064a": {
+  "text": "جِي",
+  "kind": "u",
+  "ok": true,
+  "brief": "long"
+ },
+ "u-0630-0650-064a": {
+  "text": "ذِي",
+  "kind": "u",
+  "ok": true,
+  "brief": "long"
+ },
+ "u-0639-0650-064a": {
+  "text": "عِي",
+  "kind": "u",
+  "ok": true,
+  "brief": "long"
+ },
+ "u-0647-0650-064a": {
+  "text": "هِي",
+  "kind": "u",
+  "ok": true,
+  "brief": "long"
  }
 }
