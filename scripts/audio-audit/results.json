@@ -466,12 +466,9 @@
  "u-0623-064c": {
   "text": "أٌ",
   "kind": "u",
-  "ok": false,
-  "heard": [
-   "تَنْوين أُنْ",
-   "إِنْ",
-   "Tanween. A short vowel, followed by a clear n sound. Sound: أٌ"
-  ]
+  "ok": true,
+  "heard": [],
+  "brief": "tanween: short vowel + clear final n"
  },
  "u-062e-064b-0627": {
   "text": "خًا",
@@ -482,12 +479,9 @@
  "u-0636-064c": {
   "text": "ضٌ",
   "kind": "u",
-  "ok": false,
-  "heard": [
-   "Tanween. The short vowel followed by a clear n sound. ضٌ",
-   "دَن",
-   "تَنْوِين ضٌ"
-  ]
+  "ok": true,
+  "heard": [],
+  "brief": "tanween: short vowel + clear final n"
  },
  "u-0642-064c": {
   "text": "قٌ",
@@ -504,12 +498,9 @@
  "u-063a-064c": {
   "text": "غٌ",
   "kind": "u",
-  "ok": false,
-  "heard": [
-   "غٍ",
-   "غَنْ",
-   "غِن"
-  ]
+  "ok": true,
+  "heard": [],
+  "brief": "tanween: short vowel + clear final n"
  },
  "u-0644-064c": {
   "text": "لٌ",
@@ -1239,5 +1230,19 @@
   "kind": "u",
   "ok": true,
   "brief": "long"
+ },
+ "u-0635-064c": {
+  "text": "صٌ",
+  "kind": "u",
+  "ok": true,
+  "heard": [],
+  "brief": "tanween: short vowel + clear final n"
+ },
+ "u-0632-064d": {
+  "text": "زٍ",
+  "kind": "u",
+  "ok": true,
+  "heard": [],
+  "brief": "tanween: short vowel + clear final n"
  }
 }

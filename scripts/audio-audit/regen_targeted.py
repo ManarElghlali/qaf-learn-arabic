@@ -1,5 +1,5 @@
-# Targeted re-record of owner-flagged unit clips with a delivery brief (soft / emphasised / natural long).
-# Usage: SET=short|long python3 regen_targeted.py [sounds...]  -> accepted takes land in /tmp/audit-soft/<key>.mp3 for inspection before install.
+# Targeted re-record of owner-flagged unit clips with a delivery brief (soft / emphasised / natural long / tanween).
+# Usage: SET=short|long|tanween python3 regen_targeted.py [sounds...]  -> accepted takes land in /tmp/audit-soft/<key>.mp3 for inspection before install.
 # Same voice, model and two-listener acceptance as regen.py. Never list the owner's own shaddah recordings here.
 import json,base64,os,requests,subprocess,re,sys,concurrent.futures as cf,time
 K=os.environ['LOVABLE_API_KEY'];N='/tmp/audit-soft';os.makedirs(N,exist_ok=True)
@@ -7,8 +7,11 @@ key=lambda s:'-'.join(format(ord(c),'04x') for c in s)
 SOFT="Short vowel only: short and crisp, not stretched, not the letter name. Deliver it softly and gently in a calm, relaxed, natural voice at normal volume: no emphasis, no stress, no force, not loud, not harsh, not exaggerated."
 SUK="Sukoon: the consonant alone, with no vowel at all before or after it. Articulate the consonant itself clearly and with firm emphasis so a child hears exactly which letter it is, in a calm, soft, pleasant voice (not shouted). For ق ب ج د a brief crisp release (qalqalah) is right, but never a full vowel."
 LONG="Long vowel (madd, two counts): the vowel is clearly long but only naturally long, as it sounds inside a normally spoken word - about twice a short vowel, roughly half a second. Do not over-stretch it, do not drag, sing or chant it, no rising or wavering pitch, no fade-out. One steady, soft, calm syllable at normal speaking pace."
+def tanween(t,spoken):
+  return f"Tanween: pronounce {t} exactly as {spoken}: the consonant with its short vowel, immediately followed by one clear final n sound. Do not add any vowel after the n, do not omit the n, and do not say the letter name or a full word. Speak once, clearly, softly and naturally at normal speaking pace."
 SETS={"short":[(t,SOFT) for t in "رَ سَ شَ صَ رُ أِ صِ".split()]+[(t,SUK) for t in "أْ بْ جْ حْ دْ ضْ قْ".split()],
-      "long":[(t,LONG) for t in "ثَا دَا عَا يَا ذَا فُو كُو يُو بُو ثُو شُو جِي ذِي عِي هِي".split()]}
+      "long":[(t,LONG) for t in "ثَا دَا عَا يَا ذَا فُو كُو يُو بُو ثُو شُو جِي ذِي عِي هِي".split()],
+      "tanween":[(t,tanween(t,spoken)) for t,spoken in [("أٌ","أُنْ"),("صٌ","صُنْ"),("ضٌ","ضُنْ"),("غٌ","غُنْ"),("زٍ","زِنْ")]]}
 T=SETS[os.environ.get('SET','short')]
 LEN={LONG:(0.55,1.0)}  # spoken length in seconds a take must fall in before any listener hears it
 if len(sys.argv)>1: T=[x for x in T if x[0] in sys.argv[1:]]
