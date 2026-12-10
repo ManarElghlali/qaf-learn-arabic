@@ -41,7 +41,7 @@ def tts(t,rule,a):
   except Exception: return None
   if rule in LEN:
     d=float(subprocess.run(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',m],capture_output=True,text=True).stdout or 0)
-    if not LEN[rule][0]<=d<=LEN[rule][1]: return 'len %.2f'%d
+    if not LEN[rule][0]<=d<=float(os.environ.get('LENMAX',LEN[rule][1])): return 'len %.2f'%d  # LENMAX: wider ceiling for sibilant onsets or long words
   g=min(-17.3-mean,-1.5-mx)  # match the existing clips' average level without clipping
   subprocess.run(['ffmpeg','-y','-loglevel','error','-i',m,'-af',f'volume={g:.1f}dB,adelay=40,apad=pad_dur=0.08','-ac','1','-b:a','64k',o]);return o
 def review(m,t,rule,f):

@@ -74,7 +74,8 @@
   "text": "غُرَابٍ",
   "kind": "w",
   "ok": true,
-  "heard": []
+  "heard": [],
+  "brief": "tanween word: soft, clear, full tanween, natural madd"
  },
  "u-0631-064e": {
   "text": "رَ",
@@ -198,7 +199,8 @@
   "text": "بَا",
   "kind": "u",
   "ok": true,
-  "heard": []
+  "heard": [],
+  "brief": "long: natural, not over-stretched"
  },
  "u-062d-0650": {
   "text": "حِ",
@@ -228,7 +230,8 @@
   "text": "وَا",
   "kind": "u",
   "ok": true,
-  "heard": []
+  "heard": [],
+  "brief": "long: natural, not over-stretched"
  },
  "u-0629-064f": {
   "text": "ةُ",
@@ -250,7 +253,8 @@
   "text": "جَا",
   "kind": "u",
   "ok": true,
-  "heard": []
+  "heard": [],
+  "brief": "long: natural, not over-stretched"
  },
  "u-0639-064f-0648": {
   "text": "عُو",
@@ -268,7 +272,8 @@
   "text": "سَا",
   "kind": "u",
   "ok": true,
-  "heard": []
+  "heard": [],
+  "brief": "long: natural, not over-stretched"
  },
  "u-0646-0652": {
   "text": "نْ",
@@ -340,7 +345,8 @@
   "text": "فَا",
   "kind": "u",
   "ok": true,
-  "heard": []
+  "heard": [],
+  "brief": "long: natural, not over-stretched"
  },
  "u-0626-0652": {
   "text": "ئْ",
@@ -1461,5 +1467,236 @@
   "ok": true,
   "heard": [],
   "brief": "word: natural madd, soft, not over-stretched"
+ },
+ "u-0645-064e-0627": {
+  "text": "مَا",
+  "kind": "u",
+  "ok": true,
+  "heard": [],
+  "brief": "long: natural, not over-stretched"
+ },
+ "u-062a-064e-0627": {
+  "text": "تَا",
+  "kind": "u",
+  "ok": true,
+  "heard": [],
+  "brief": "long: natural, not over-stretched"
+ },
+ "u-062f-064f-0648": {
+  "text": "دُو",
+  "kind": "u",
+  "ok": true,
+  "heard": [],
+  "brief": "long: natural, not over-stretched"
+ },
+ "u-0628-0650-064a": {
+  "text": "بِي",
+  "kind": "u",
+  "ok": true,
+  "heard": [],
+  "brief": "long: natural, not over-stretched"
+ },
+ "u-0634-064e-0627": {
+  "text": "شَا",
+  "kind": "u",
+  "ok": true,
+  "heard": [],
+  "brief": "long: natural, not over-stretched"
+ },
+ "w-0628-064e-062d-0652-0631-064b-0627": {
+  "text": "بَحْرًا",
+  "kind": "w",
+  "ok": true,
+  "heard": [],
+  "brief": "tanween word: soft, clear, full tanween, natural madd"
+ },
+ "u-062d-064e-0627": {
+  "text": "حَا",
+  "kind": "u",
+  "ok": true,
+  "heard": [],
+  "brief": "long: natural, not over-stretched"
+ },
+ "w-062e-064f-0628-0652-0632-064b-0627": {
+  "text": "خُبْزًا",
+  "kind": "w",
+  "ok": true,
+  "heard": [],
+  "brief": "tanween word: soft, clear, full tanween, natural madd"
+ },
+ "w-0628-064e-0635-064e-0644-064b-0627": {
+  "text": "بَصَلًا",
+  "kind": "w",
+  "ok": true,
+  "heard": [],
+  "brief": "tanween word: soft, clear, full tanween, natural madd"
+ },
+ "w-0645-064e-062f-0652-0631-064e-0633-064e-0629-064b": {
+  "text": "مَدْرَسَةً",
+  "kind": "w",
+  "ok": true,
+  "heard": [],
+  "brief": "tanween word: soft, clear, full tanween, natural madd"
+ },
+ "w-0646-064e-062d-0652-0644-064e-0629-064d": {
+  "text": "نَحْلَةٍ",
+  "kind": "w",
+  "ok": true,
+  "heard": [],
+  "brief": "tanween word: soft, clear, full tanween, natural madd"
+ },
+ "w-0635-064e-062d-0652-0646-064d": {
+  "text": "صَحْنٍ",
+  "kind": "w",
+  "ok": true,
+  "heard": [],
+  "brief": "tanween word: soft, clear, full tanween, natural madd"
+ },
+ "w-0643-0650-062a-064e-0627-0628-064b-0627": {
+  "text": "كِتَابًا",
+  "kind": "w",
+  "ok": true,
+  "heard": [],
+  "brief": "tanween word: soft, clear, full tanween, natural madd"
+ },
+ "w-0647-064e-0648-064e-0627-0621-064b": {
+  "text": "هَوَاءً",
+  "kind": "w",
+  "ok": true,
+  "heard": [],
+  "brief": "tanween word: soft, clear, full tanween, natural madd"
+ },
+ "w-0628-064e-0627-0628-064b-0627": {
+  "text": "بَابًا",
+  "kind": "w",
+  "ok": true,
+  "heard": [],
+  "brief": "tanween word: soft, clear, full tanween, natural madd"
+ },
+ "w-0637-064e-0631-0650-064a-0642-064b-0627": {
+  "text": "طَرِيقًا",
+  "kind": "w",
+  "ok": true,
+  "heard": [],
+  "brief": "tanween word: soft, clear, full tanween, natural madd"
+ },
+ "w-0633-064e-0645-064e-0627-0621-064b": {
+  "text": "سَمَاءً",
+  "kind": "w",
+  "ok": true,
+  "heard": [],
+  "brief": "tanween word: soft, clear, full tanween, natural madd"
+ },
+ "w-062f-064e-0648-064e-0627-0621-064b": {
+  "text": "دَوَاءً",
+  "kind": "w",
+  "ok": true,
+  "heard": [],
+  "brief": "tanween word: soft, clear, full tanween, natural madd"
+ },
+ "w-0639-064e-0635-0650-064a-0631-064b-0627": {
+  "text": "عَصِيرًا",
+  "kind": "w",
+  "ok": true,
+  "heard": [],
+  "brief": "tanween word: soft, clear, full tanween, natural madd"
+ },
+ "w-0633-064e-0627-0639-064e-0629-064b": {
+  "text": "سَاعَةً",
+  "kind": "w",
+  "ok": true,
+  "heard": [],
+  "brief": "tanween word: soft, clear, full tanween, natural madd"
+ },
+ "w-062d-064e-0642-0650-064a-0628-064e-0629-064b": {
+  "text": "حَقِيبَةً",
+  "kind": "w",
+  "ok": true,
+  "heard": [],
+  "brief": "tanween word: soft, clear, full tanween, natural madd"
+ },
+ "w-0645-0650-0628-0652-0631-064e-0627-0629-064d": {
+  "text": "مِبْرَاةٍ",
+  "kind": "w",
+  "ok": true,
+  "heard": [],
+  "brief": "tanween word: soft, clear, full tanween, natural madd"
+ },
+ "w-0637-064e-0628-0650-064a-0628-064b-0627": {
+  "text": "طَبِيبًا",
+  "kind": "w",
+  "ok": true,
+  "heard": [],
+  "brief": "tanween word: soft, clear, full tanween, natural madd"
+ },
+ "w-0635-064f-0646-0652-062f-064f-0648-0642-064b-0627": {
+  "text": "صُنْدُوقًا",
+  "kind": "w",
+  "ok": true,
+  "heard": [],
+  "brief": "tanween word: soft, clear, full tanween, natural madd"
+ },
+ "w-0633-064f-0644-064e-062d-0652-0641-064e-0627-0629-064d": {
+  "text": "سُلَحْفَاةٍ",
+  "kind": "w",
+  "ok": true,
+  "heard": [],
+  "brief": "tanween word: soft, clear, full tanween, natural madd"
+ },
+ "w-062a-0650-0645-0652-0633-064e-0627-062d-064d": {
+  "text": "تِمْسَاحٍ",
+  "kind": "w",
+  "ok": true,
+  "heard": [],
+  "brief": "tanween word: soft, clear, full tanween, natural madd"
+ },
+ "w-0634-064e-0627-062d-0650-0646-064e-0629-064d": {
+  "text": "شَاحِنَةٍ",
+  "kind": "w",
+  "ok": true,
+  "heard": [],
+  "brief": "tanween word: soft, clear, full tanween, natural madd"
+ },
+ "w-062d-0650-0630-064e-0627-0621-064d": {
+  "text": "حِذَاءٍ",
+  "kind": "w",
+  "ok": true,
+  "heard": [],
+  "brief": "tanween word: soft, clear, full tanween, natural madd"
+ },
+ "w-0645-064e-0627-0621-064b": {
+  "text": "مَاءً",
+  "kind": "w",
+  "ok": true,
+  "heard": [],
+  "brief": "tanween word: soft, clear, full tanween, natural madd"
+ },
+ "w-0641-0650-0646-0652-062c-064e-0627-0646-064d": {
+  "text": "فِنْجَانٍ",
+  "kind": "w",
+  "ok": true,
+  "heard": [],
+  "brief": "tanween word: soft, clear, full tanween, natural madd"
+ },
+ "w-062d-064e-0627-0641-0650-0644-064e-0629-064d": {
+  "text": "حَافِلَةٍ",
+  "kind": "w",
+  "ok": true,
+  "heard": [],
+  "brief": "tanween word: soft, clear, full tanween, natural madd"
+ },
+ "u-0635-0650-064a": {
+  "text": "صِي",
+  "kind": "u",
+  "ok": true,
+  "heard": [],
+  "brief": "long: natural, not over-stretched"
+ },
+ "w-0639-064e-0646-0652-0643-064e-0628-064f-0648-062a-064d": {
+  "text": "عَنْكَبُوتٍ",
+  "kind": "w",
+  "ok": true,
+  "heard": [],
+  "brief": "tanween word: soft, clear, full tanween, natural madd"
  }
 }
