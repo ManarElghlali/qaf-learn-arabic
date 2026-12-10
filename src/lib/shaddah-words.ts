@@ -29,7 +29,7 @@ export const SHADDAH_FATH_WORDS = makeBank(1101, [
 
 export const SHADDAH_DAMM_WORDS = makeBank(1201, [
   ["دُبٌّ", "دُ بٌّ", "dubbun", "A bear"],
-  ["رَبٌّ", "رَ بٌّ", "rabbun", "Lord / Master"],
+  ["أُمٌّ", "أُ مٌّ", "ummun", "A mother"],
   ["خَطٌّ", "خَ طٌّ", "khattun", "A line"],
   ["رَفٌّ", "رَ فٌّ", "raffun", "A shelf"],
   ["خَدٌّ", "خَ دٌّ", "khaddun", "A cheek"],

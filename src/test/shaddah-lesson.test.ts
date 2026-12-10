@@ -12,10 +12,10 @@ describe("Shaddah curriculum", () => {
   it("preserves all four exact ordered word banks", () => {
     expect(SHADDAH_WORDS.map(w => w.ar)).toEqual("قِطَّةُ بَطَّةُ دُبُّ طَبَّاخُ خَبَّازُ رَسَّامُ سَلَّةُ مَجَلَّةُ جَدَّةُ صَرَّافُ فَلَّاحُ".split(" "));
     expect(SHADDAH_FATH_WORDS.map(w => w.ar)).toEqual("خَطًّا دُبًّا رَفًّا سُمًّا ظِلًّا فَكًّا".split(" "));
-    expect(SHADDAH_DAMM_WORDS.map(w => w.ar)).toEqual("دُبٌّ رَبٌّ خَطٌّ رَفٌّ خَدٌّ عُشٌّ طِبٌّ فَنٌّ".split(" "));
+    expect(SHADDAH_DAMM_WORDS.map(w => w.ar)).toEqual("دُبٌّ أُمٌّ خَطٌّ رَفٌّ خَدٌّ عُشٌّ طِبٌّ فَنٌّ".split(" "));
     expect(SHADDAH_KASR_WORDS.map(w => w.ar)).toEqual("خَطٍّ رَفٍّ دُبٍّ قِطٍّ فَخٍّ كَفٍّ صَفٍّ".split(" "));
     expect(SHADDAH_WORDS.map(w => w.units.join(" | "))).toEqual(["قِ | طَّ | ةُ", "بَ | طَّ | ةُ", "دُ | بُّ", "طَ | بَّا | خُ", "خَ | بَّا | زُ", "رَ | سَّا | مُ", "سَ | لَّ | ةُ", "مَ | جَ | لَّ | ةُ", "جَ | دَّ | ةُ", "صَ | رَّا | فُ", "فَ | لَّا | حُ"]);
-    expect(ALL_SHADDAH_WORDS.map(w => w.en)).toEqual(["Cat", "Duck", "Bear", "Cook / Chef", "Baker", "Artist / Painter", "Basket", "Magazine", "Grandmother", "Money exchanger", "Farmer", "A line", "A bear", "A shelf", "Poison", "A shadow", "A jaw", "A bear", "Lord / Master", "A line", "A shelf", "A cheek", "A nest", "Medicine / Medical practice", "Art", "A line", "A shelf", "A bear", "A cat", "A trap", "A palm of the hand", "A row"]);
+    expect(ALL_SHADDAH_WORDS.map(w => w.en)).toEqual(["Cat", "Duck", "Bear", "Cook / Chef", "Baker", "Artist / Painter", "Basket", "Magazine", "Grandmother", "Money exchanger", "Farmer", "A line", "A bear", "A shelf", "Poison", "A shadow", "A jaw", "A bear", "A mother", "A line", "A shelf", "A cheek", "A nest", "Medicine / Medical practice", "Art", "A line", "A shelf", "A bear", "A cat", "A trap", "A palm of the hand", "A row"]);
     for (const w of ALL_SHADDAH_WORDS) {
       expect(w.units.join("")).toBe(w.ar);
       expect(syllablesOf(w.ar)).toEqual(w.units);

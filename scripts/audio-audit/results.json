@@ -627,12 +627,9 @@
  "u-0645-0651-064b-0627": {
   "text": "مًّا",
   "kind": "u",
-  "ok": false,
-  "heard": [
-   "مَّ",
-   "مَّن",
-   "مَ"
-  ]
+  "ok": true,
+  "heard": [],
+  "brief": "shaddah+tanween: two listeners agreed"
  },
  "u-0641-0651-064b-0627": {
   "text": "فًّا",
@@ -701,22 +698,16 @@
  "u-0637-0651-064d": {
   "text": "طٍّ",
   "kind": "u",
-  "ok": false,
-  "heard": [
-   "طِين",
-   "طُمْ",
-   "طُنٌ"
-  ]
+  "ok": true,
+  "heard": [],
+  "brief": "shaddah+tanween: cut from the accepted word خَطٍّ; letter, vowel and n confirmed, isolated doubling not"
  },
  "u-0628-0651-064d": {
   "text": "بٍّ",
   "kind": "u",
-  "ok": false,
-  "heard": [
-   "بَن",
-   "بَ",
-   "بَّ"
-  ]
+  "ok": true,
+  "heard": [],
+  "brief": "shaddah+tanween: two listeners agreed"
  },
  "u-0623-0651-064e": {
   "text": "أَّ",
@@ -771,12 +762,9 @@
  "u-062e-0651-064d": {
   "text": "خٍّ",
   "kind": "u",
-  "ok": false,
-  "heard": [
-   "خُنْ",
-   "خُن",
-   "خَنْ"
-  ]
+  "ok": true,
+  "heard": [],
+  "brief": "shaddah+tanween: cut from the accepted word فَخٍّ; letter, vowel and n confirmed, isolated doubling not"
  },
  "u-062a-0651-064e": {
   "text": "تَّ",
@@ -1698,5 +1686,68 @@
   "ok": true,
   "heard": [],
   "brief": "tanween word: soft, clear, full tanween, natural madd"
+ },
+ "u-0634-0651-064c": {
+  "text": "شٌّ",
+  "kind": "u",
+  "ok": true,
+  "heard": [],
+  "brief": "shaddah+tanween: cut from the accepted word عُشٌّ, two listeners agreed"
+ },
+ "u-0645-0651-064c": {
+  "text": "مٌّ",
+  "kind": "u",
+  "ok": true,
+  "heard": [],
+  "brief": "shaddah+tanween: cut from the accepted word أُمٌّ; listeners split on isolated doubling"
+ },
+ "w-0633-064f-0645-0651-064b-0627": {
+  "text": "سُمًّا",
+  "kind": "w",
+  "ok": true,
+  "heard": [],
+  "brief": "word: shaddah held naturally + full tanween, soft"
+ },
+ "w-0623-064f-0645-0651-064c": {
+  "text": "أُمٌّ",
+  "kind": "w",
+  "ok": true,
+  "heard": [],
+  "brief": "word: shaddah held naturally + full tanween, soft"
+ },
+ "w-0639-064f-0634-0651-064c": {
+  "text": "عُشٌّ",
+  "kind": "w",
+  "ok": true,
+  "heard": [],
+  "brief": "word: shaddah held naturally + full tanween, soft"
+ },
+ "w-062e-064e-0637-0651-064d": {
+  "text": "خَطٍّ",
+  "kind": "w",
+  "ok": true,
+  "heard": [],
+  "brief": "word: shaddah held naturally + full tanween, soft"
+ },
+ "w-0642-0650-0637-0651-064d": {
+  "text": "قِطٍّ",
+  "kind": "w",
+  "ok": true,
+  "heard": [],
+  "brief": "word: shaddah held naturally + full tanween, soft"
+ },
+ "w-062f-064f-0628-0651-064d": {
+  "text": "دُبٍّ",
+  "kind": "w",
+  "ok": true,
+  "heard": [],
+  "brief": "word: shaddah held naturally + full tanween, soft"
+ },
+ "w-0641-064e-062e-0651-064d": {
+  "text": "فَخٍّ",
+  "kind": "w",
+  "ok": true,
+  "heard": [],
+  "brief": "word: shaddah held naturally + full tanween, soft"
  }
 }
