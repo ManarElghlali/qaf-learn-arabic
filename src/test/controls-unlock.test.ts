@@ -15,9 +15,10 @@ vi.mock("@capacitor/core", () => ({ Capacitor: { isNativePlatform: () => true, g
 vi.mock("@capacitor/local-notifications", () => ({ LocalNotifications: LN }));
 
 import { withTimeout, TimeoutError } from "@/lib/timeout";
-import { collectReminderDiagnostics, DIAG_CALL_MS, enableReminders, sendTestReminder, NATIVE_CALL_MS, PERMISSION_PROMPT_MS, reminderNotification, testReminderNotification } from "@/lib/reminders";
+import { readProgress, update } from "@/lib/progress";
+import { enableReminders, sendTestReminder, NATIVE_CALL_MS, PERMISSION_POLL_MS, PERMISSION_PROMPT_MS, reminderNotification, testReminderNotification } from "@/lib/reminders";
 
-beforeEach(() => { vi.useFakeTimers(); bridge.available = true; Object.values(LN).forEach((f) => f.mockReset()); LN.cancel.mockImplementation(async () => {}); });
+beforeEach(() => { vi.useFakeTimers(); bridge.available = true; Object.values(LN).forEach((f) => f.mockReset()); LN.cancel.mockImplementation(async () => {}); update((p) => ({ ...p, reminders: false })); });
 afterEach(() => { vi.useRealTimers(); });
 
 describe("Controls unlock after failures", () => {
@@ -53,32 +54,39 @@ describe("Controls unlock after failures", () => {
   });
 });
 
-describe("Notification check never hangs", () => {
-  it("finishes within one probe limit even when every phone call stalls, because probes run together", async () => {
-    LN.checkPermissions.mockImplementation(never);
-    LN.getPending.mockImplementation(never);
-    LN.getDeliveredNotifications.mockImplementation(never);
-    let done = false;
-    const r = collectReminderDiagnostics().then((d) => { done = true; return d; });
-    await vi.advanceTimersByTimeAsync(DIAG_CALL_MS);
-    expect(done).toBe(true);
-    const d = await r;
-    expect(d.failures).toHaveLength(3);
-    expect(d.failures.join(" ")).toMatch(/timed out/);
-    expect(d.problems[0]).toMatch(/didn't answer/);
+describe("Daily reminder turns on right after Allow", () => {
+  it("turns on as soon as the phone says allowed, even if the prompt's own answer never arrives", async () => {
+    LN.checkPermissions.mockResolvedValueOnce({ display: "prompt" }).mockResolvedValueOnce({ display: "prompt" }).mockResolvedValue({ display: "granted" });
+    LN.requestPermissions.mockImplementation(never);
+    LN.schedule.mockResolvedValue({ notifications: [] });
+    let result = "";
+    void enableReminders("19:00").then((r) => { result = r; });
+    await vi.advanceTimersByTimeAsync(PERMISSION_POLL_MS * 2);
+    expect(result).toBe("on");
+    expect(LN.schedule).toHaveBeenCalledTimes(1);
+    expect(readProgress().reminders).toBe(true);
   });
-  it("reports the missing notification module", async () => {
-    bridge.available = false;
-    const d = await collectReminderDiagnostics();
-    expect(d.bridge).toBe("missing");
-    expect(d.problems).toEqual(["This version of the app can't send notifications. Please update Qaf."]);
+  it("schedules with a single call to the phone when notifications are already allowed", async () => {
+    LN.checkPermissions.mockResolvedValue({ display: "granted" });
+    LN.schedule.mockResolvedValue({ notifications: [] });
+    expect(await enableReminders("19:00")).toBe("on");
+    expect(LN.requestPermissions).not.toHaveBeenCalled();
+    expect(LN.cancel).not.toHaveBeenCalled();
+    expect(LN.schedule).toHaveBeenCalledTimes(1);
   });
-  it("turns a bridge error into a listed failure, not a crash", async () => {
-    LN.checkPermissions.mockRejectedValue(Object.assign(new Error("not implemented"), { code: "UNIMPLEMENTED" }));
-    LN.getPending.mockResolvedValue({ notifications: [] });
-    LN.getDeliveredNotifications.mockResolvedValue({ notifications: [] });
-    const d = await collectReminderDiagnostics();
-    expect(d.failures).toEqual(["permission: UNIMPLEMENTED: not implemented"]);
+  it("reports a refusal given on the prompt without waiting for the prompt's own answer", async () => {
+    LN.checkPermissions.mockResolvedValueOnce({ display: "prompt" }).mockResolvedValue({ display: "denied" });
+    LN.requestPermissions.mockImplementation(never);
+    const r = enableReminders("19:00");
+    await vi.advanceTimersByTimeAsync(PERMISSION_POLL_MS);
+    expect(await r).toBe("denied");
+    expect(readProgress().reminders).toBe(false);
+  });
+  it("leaves the switch off when the phone refuses the schedule", async () => {
+    LN.checkPermissions.mockResolvedValue({ display: "granted" });
+    LN.schedule.mockRejectedValue(new Error("boom"));
+    expect(await enableReminders("19:00")).toBe("error");
+    expect(readProgress().reminders).toBe(false);
   });
 });
 

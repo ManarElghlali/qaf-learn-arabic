@@ -18,7 +18,8 @@
 # Reminders and store purchases
 - [x] Fix daily reminder activation: no exact-alarm settings detour on Android, localized text, valid times only, error feedback, start-up permission sync; web switch flow checked in preview.
 - [x] Treat cancelled Google/Apple purchase sheets as quiet cancellations; pending, store-unavailable and already-owned (auto-restore) handled. 93 tests passed.
-- [ ] Confirm reminders fire and a cancelled Play purchase stays quiet on real phones — needs rebuilt native apps.
+- [x] Notification check row removed from Profile; Daily reminder turns on as soon as the phone reports permission (prompt reply raced with polling).
+- [ ] Confirm reminders fire and a cancelled Play purchase stays quiet on real phones — needs rebuilt native apps. Reminder switch fix needs a new phone build (after iOS build 11 / Android version code 11 if those were already run).
 
 # Onboarding and quiz adjustments
 - [x] Reject silent reading recordings before upload; browser microphone hold/release stayed on word 1 with 0 correct and 0 checker requests. Six signal/result tests passed; existing teacher speech passes decoding. Full suite: 74 passed.

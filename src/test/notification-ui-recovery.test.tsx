@@ -1,47 +1,20 @@
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-const never = () => new Promise<never>(() => {});
-const mocks = vi.hoisted(() => ({ collect: vi.fn(), enable: vi.fn(), disable: vi.fn(async () => {}) }));
+const mocks = vi.hoisted(() => ({ enable: vi.fn(), disable: vi.fn(async () => {}) }));
 vi.mock("sonner", () => ({ toast: Object.assign(vi.fn(), { error: vi.fn(), success: vi.fn() }) }));
 vi.mock("@/lib/reminders", async (orig) => ({
   ...(await orig<typeof import("@/lib/reminders")>()),
-  collectReminderDiagnostics: mocks.collect,
   enableReminders: mocks.enable,
   disableReminders: mocks.disable,
 }));
 
 import { toast } from "sonner";
-import { CHECK_LIMIT_MS, NotificationCheck } from "@/components/NotificationCheck";
 import { ReminderToggle } from "@/components/ReminderToggle";
 
-const ok = { platform: "ios", bridge: "ok", permission: "granted", exactAlarms: null, switchOn: false, savedTime: "19:00", scheduled: [], onScreen: 0, log: [], failures: [], problems: [] };
 
 beforeEach(() => { Object.values(mocks).forEach((m) => m.mockReset()); vi.mocked(toast.error).mockReset(); });
 afterEach(() => { cleanup(); vi.useRealTimers(); });
-
-describe("Notification check panel recovers", () => {
-  it("replaces the spinner with an error when the phone never answers", async () => {
-    vi.useFakeTimers();
-    mocks.collect.mockImplementation(never);
-    render(<NotificationCheck />);
-    fireEvent.click(screen.getByRole("button", { name: "Notification check" }));
-    expect(screen.getByText("Checking…")).toBeInTheDocument();
-    await act(async () => { await vi.advanceTimersByTimeAsync(CHECK_LIMIT_MS); });
-    expect(screen.queryByText("Checking…")).not.toBeInTheDocument();
-    expect(screen.getByRole("alert")).toHaveTextContent("couldn't finish");
-    expect(screen.getByRole("alert")).toHaveTextContent("timed out");
-  });
-  it("shows a bridge error and lets Refresh try again", async () => {
-    mocks.collect.mockRejectedValueOnce(new Error("bridge exploded")).mockResolvedValueOnce(ok);
-    render(<NotificationCheck />);
-    fireEvent.click(screen.getByRole("button", { name: "Notification check" }));
-    expect(await screen.findByRole("alert")).toHaveTextContent("bridge exploded");
-    fireEvent.click(screen.getByRole("button", { name: "Refresh" }));
-    expect(await screen.findByText("Everything looks right.")).toBeInTheDocument();
-    expect(screen.getByText("Connected")).toBeInTheDocument();
-  });
-});
 
 describe("Daily reminder switch recovers", () => {
   it("shows it is waiting for the phone, then explains a timeout and unlocks", async () => {

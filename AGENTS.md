@@ -42,7 +42,8 @@
 - Onboarding persists a version alongside its existing key and migrates old numeric steps when steps are inserted or reordered; quiz completion/skip leads to recommendation without altering learning progress.
 - Sound Practice uses a paged three-column letter grid within the existing set route; all 28 letters, progress, audio and sequential completion remain in the existing sound-practice module.
 - Awaited native-plugin and store/server calls that keep a control disabled go through src/lib/timeout.ts withTimeout (or an abort timer), so buttons always unlock even when a plugin or network never answers.
-- Reminder events (scheduled/delivered/errors) are recorded only via src/lib/reminder-log.ts and read by the Profile Notification check panel, which never requests permission or changes schedules.
+- Reminder events (scheduled/delivered/errors) are recorded only via src/lib/reminder-log.ts; Profile shows no diagnostics panel (owner removed it as unprofessional).
+- The reminder permission answer comes from askPermission in src/lib/reminders.ts (prompt reply raced with polling the phone's setting), so the switch never depends on the prompt's reply arriving.
 - Codemagic runs scripts/native/verify-plugins.mjs after cap sync, so a phone build fails instead of shipping without the reminder or purchase plugin linked.
 - Premium is auto-unlocked in refreshAccess only when the build is the dev server or a development-mode build (compile-time import.meta.env.DEV / MODE === "development", non-test), which is what the Lovable preview runs; production-mode builds (published site, native) compile the branch out. Never add another unlock path or a runtime condition.
 - Owner-flagged unit clips are re-recorded with a delivery brief via scripts/audio-audit/regen_targeted.py (accepted takes go to /tmp for inspection, then are installed as bundled mp3 plus refreshed pointer), so both the offline copy and the CDN fallback stay in sync.

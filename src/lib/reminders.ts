@@ -1,14 +1,14 @@
 // Daily reminders: local notifications on the phone apps only (no push server, no cost).
 import { readProgress, update } from "./progress";
 import { readLanguage, translate, type Language } from "./i18n";
-import { withTimeout } from "./timeout";
-import { errorMessage, readReminderLog, recordReminderEvent, summarizePending, type ReminderEvent, type ScheduledSummary } from "./reminder-log";
+import { TimeoutError, withTimeout } from "./timeout";
+import { recordReminderEvent } from "./reminder-log";
 
 /** Plugin calls answer in milliseconds; the permission sheet waits for the learner, so it gets longer. */
 export const NATIVE_CALL_MS = 3_000;
 export const PERMISSION_PROMPT_MS = 45_000;
-/** Each Notification check probe; all probes run at the same time. */
-export const DIAG_CALL_MS = 2_500;
+/** While the permission sheet is open the phone is asked this often whether it has an answer yet. */
+export const PERMISSION_POLL_MS = 400;
 
 /** The app was built without the phone's notification module (native plugin not linked/synced). */
 export class ReminderBridgeMissing extends Error {
@@ -88,7 +88,7 @@ function failure(e: unknown): "unavailable" | "timeout" | "error" {
 async function schedule(time: string) {
   const LN = await native();
   if (!LN) return false;
-  await withTimeout(LN.cancel({ notifications: [{ id: REMINDER_ID }] }), NATIVE_CALL_MS, "cancel").catch(() => {});
+  // Scheduling the same id replaces the earlier reminder on both phones, so no separate cancel round trip.
   await withTimeout(LN.schedule({ notifications: [reminderNotification(time, readLanguage())] }), NATIVE_CALL_MS, "schedule");
   recordReminderEvent("scheduled", "daily", time);
   return true;
@@ -96,6 +96,28 @@ async function schedule(time: string) {
 
 function saveTime(time: string) {
   try { localStorage.setItem(TIME_KEY, time); } catch { /* ignore */ }
+}
+
+type Permissions = { checkPermissions(): Promise<{ display: string }>; requestPermissions(): Promise<{ display: string }> };
+
+/**
+ * Shows the phone's permission sheet and returns the answer as soon as the phone knows it. The sheet's own
+ * reply can arrive late or never, so the phone's setting is read every PERMISSION_POLL_MS as well and the
+ * first definite answer wins. A refusal already stored before asking is not taken as the answer to this sheet.
+ */
+export function askPermission(LN: Permissions, before: string): Promise<string> {
+  return new Promise((resolve, reject) => {
+    let done = false;
+    const stop = () => { done = true; clearInterval(poll); clearTimeout(limit); };
+    const poll = setInterval(() => {
+      LN.checkPermissions().then((p) => {
+        if (done) return;
+        if (p.display === "granted" || (p.display === "denied" && before !== "denied")) { stop(); resolve(p.display); }
+      }).catch(() => { /* keep waiting for the sheet */ });
+    }, PERMISSION_POLL_MS);
+    const limit = setTimeout(() => { if (!done) { stop(); reject(new TimeoutError("requestPermissions")); } }, PERMISSION_PROMPT_MS);
+    LN.requestPermissions().then((p) => { if (!done) { stop(); resolve(p.display); } }, (e) => { if (!done) { stop(); reject(e); } });
+  });
 }
 
 /** Call only from a user tap (the Daily reminder switch); it asks the phone for permission directly. */
@@ -106,10 +128,11 @@ export async function enableReminders(time = reminderTime()): Promise<ReminderRe
     const LN = await native();
     if (LN) {
       const current = await withTimeout(LN.checkPermissions(), NATIVE_CALL_MS, "checkPermissions");
-      const p = current.display === "granted" ? current : await withTimeout(LN.requestPermissions(), PERMISSION_PROMPT_MS, "requestPermissions");
-      if (p.display !== "granted") { recordReminderEvent("denied", "enable", p.display); return "denied"; }
-      await schedule(time);
+      const display = current.display === "granted" ? "granted" : await askPermission(LN, current.display);
+      if (display !== "granted") { recordReminderEvent("denied", "enable", display); return "denied"; }
+      // Allowed: the switch is on from this moment; it only goes back if the phone refuses the schedule.
       update((s) => ({ ...s, reminders: true }));
+      try { await schedule(time); } catch (e) { update((s) => ({ ...s, reminders: false })); throw e; }
       return "on";
     }
     // Website: keep the preference so the phone app picks it up; browsers can't send daily reminders reliably.
@@ -193,7 +216,7 @@ export async function syncReminders() {
 }
 
 let listening = false;
-/** Notes each reminder the phone shows while Qaf is running, so the check panel can confirm delivery. */
+/** Notes each reminder the phone shows while Qaf is running. */
 async function listenForDeliveries() {
   if (listening) return;
   listening = true;
@@ -204,68 +227,4 @@ async function listenForDeliveries() {
       recordReminderEvent("delivered", n.id === TEST_REMINDER_ID ? "test" : n.id === REMINDER_ID ? "daily" : String(n.id), n.title ?? "");
     });
   } catch (e) { listening = false; recordReminderEvent("error", "listen", e); }
-}
-
-export type ReminderDiagnostics = {
-  platform: "ios" | "android" | "web";
-  /** "ok" = native notification module linked; "missing" = phone app built without it. */
-  bridge: "ok" | "missing" | "n/a";
-  permission: string;
-  exactAlarms: string | null;
-  switchOn: boolean;
-  savedTime: string;
-  scheduled: ScheduledSummary[];
-  onScreen: number | null;
-  log: ReminderEvent[];
-  /** Probes that failed or timed out this time, e.g. "permission: checkPermissions timed out". */
-  failures: string[];
-  problems: string[];
-};
-
-/**
- * Read-only snapshot for the Notification check panel; never asks for permission or changes a schedule.
- * Never rejects and never takes much longer than DIAG_CALL_MS: every probe runs in parallel with its own limit.
- */
-export async function collectReminderDiagnostics(): Promise<ReminderDiagnostics> {
-  const out: ReminderDiagnostics = {
-    platform: "web", bridge: "n/a", permission: "unknown", exactAlarms: null, switchOn: false, savedTime: DEFAULT_REMINDER_TIME,
-    scheduled: [], onScreen: null, log: [], failures: [], problems: [],
-  };
-  try { out.switchOn = readProgress().reminders; out.savedTime = reminderTime(); } catch { /* defaults */ }
-  try {
-    const { Capacitor } = await withTimeout(import("@capacitor/core"), DIAG_CALL_MS, "load");
-    out.platform = (Capacitor.isNativePlatform() ? Capacitor.getPlatform() : "web") as ReminderDiagnostics["platform"];
-    if (out.platform !== "web") {
-      out.bridge = Capacitor.isPluginAvailable("LocalNotifications") ? "ok" : "missing";
-      if (out.bridge === "ok") {
-        const { LocalNotifications: LN } = await withTimeout(import("@capacitor/local-notifications"), DIAG_CALL_MS, "load plugin");
-        const probes = [
-          ["permission", () => LN.checkPermissions().then((r) => { out.permission = r.display; })],
-          ["scheduled", () => LN.getPending().then((r) => { out.scheduled = summarizePending(r.notifications); })],
-          ["on screen", () => LN.getDeliveredNotifications().then((r) => { out.onScreen = r.notifications.length; })],
-          ...(out.platform === "android" ? [["exact timing", () => LN.checkExactNotificationSetting().then((r) => { out.exactAlarms = r.exact_alarm; })]] as const : []),
-        ] as const;
-        const results = await Promise.allSettled(probes.map(([name, run]) => withTimeout(run(), DIAG_CALL_MS, name)));
-        results.forEach((r, i) => { if (r.status === "rejected") out.failures.push(`${probes[i]![0]}: ${errorMessage(r.reason)}`); });
-      }
-    } else if (typeof Notification !== "undefined") out.permission = Notification.permission === "default" ? "prompt" : Notification.permission;
-  } catch (e) {
-    out.failures.push(`check: ${errorMessage(e)}`);
-  }
-  if (out.failures.length) recordReminderEvent("error", "notification check", out.failures.join("; "));
-  out.log = readReminderLog();
-  out.problems = reminderProblems(out);
-  return out;
-}
-
-/** Plain-language findings shown at the top of the panel. Empty means everything looks right. */
-export function reminderProblems(d: Pick<ReminderDiagnostics, "platform" | "permission" | "switchOn" | "scheduled"> & Partial<Pick<ReminderDiagnostics, "bridge" | "failures">>): string[] {
-  const p: string[] = [];
-  if (d.platform === "web") return d.switchOn ? ["Daily notifications are sent by the Qaf phone app."] : [];
-  if (d.bridge === "missing") return ["This version of the app can't send notifications. Please update Qaf."];
-  if (d.failures?.length) p.push("Your phone didn't answer every check. Tap Refresh to try again.");
-  if (d.permission === "denied") p.push("Notifications are blocked. You can allow them in your phone's settings.");
-  if (d.switchOn && d.permission === "granted" && !d.failures?.some((f) => f.startsWith("scheduled")) && !d.scheduled.some((s) => s.id === REMINDER_ID)) p.push("The daily reminder is on but not scheduled on this phone. Turn the switch off and on again.");
-  if (!d.switchOn && d.scheduled.some((s) => s.id === REMINDER_ID)) p.push("A daily reminder is still scheduled although the switch is off.");
-  return p;
 }

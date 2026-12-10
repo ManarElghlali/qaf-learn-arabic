@@ -13,7 +13,7 @@ const FAILURE: Partial<Record<ReminderResult, string>> = {
 };
 
 /**
- * Daily reminder switch. Shows a spinner and "Waiting for your phone…" while the OS answers, then either
+ * Daily reminder switch. Turns on at the tap and shows a small spinner while the OS answers, then either
  * confirms or leaves an inline explanation (plus a toast) so the switch never looks dead.
  */
 export function ReminderToggle({ on, time, onTimeSaved }: { on: boolean; time: string; onTimeSaved: (time: string) => void }) {
@@ -45,7 +45,7 @@ export function ReminderToggle({ on, time, onTimeSaved }: { on: boolean; time: s
             onCheckedChange={(next) => { if (next) void turnOn(); else turnOff(); }} />
         </span>
       </div>
-      {asking && <p role="status" className="mt-1 text-xs text-muted-foreground">{t("Waiting for your phone…")}</p>}
+      {asking && <p role="status" className="sr-only">{t("Waiting for your phone…")}</p>}
       {!asking && problem && (
         <p role="alert" className="mt-2 flex items-start gap-2 rounded-xl bg-error-soft p-3 text-xs font-medium text-destructive">
           <CircleAlert className="mt-0.5 h-4 w-4 shrink-0" />{t(problem)}
