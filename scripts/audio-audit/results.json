@@ -1293,5 +1293,173 @@
   "ok": true,
   "heard": [],
   "brief": "word: soft, clear, no emphasis"
+ },
+ "u-0631-064e-0627": {
+  "text": "رَا",
+  "kind": "u",
+  "ok": true,
+  "heard": [],
+  "brief": "long"
+ },
+ "u-0631-064f-0648": {
+  "text": "رُو",
+  "kind": "u",
+  "ok": true,
+  "heard": [],
+  "brief": "long"
+ },
+ "u-062d-064f-0648": {
+  "text": "حُو",
+  "kind": "u",
+  "ok": true,
+  "heard": [],
+  "brief": "long"
+ },
+ "u-0631-0650-064a": {
+  "text": "رِي",
+  "kind": "u",
+  "ok": true,
+  "heard": [],
+  "brief": "long"
+ },
+ "u-0648-0650-064a": {
+  "text": "وِي",
+  "kind": "u",
+  "ok": true,
+  "heard": [],
+  "brief": "long"
+ },
+ "w-0637-064e-0639-064e-0627-0645-064f": {
+  "text": "طَعَامُ",
+  "kind": "w",
+  "ok": true,
+  "heard": [],
+  "brief": "word: natural madd, soft, not over-stretched"
+ },
+ "w-062f-064e-0627-0631-064f": {
+  "text": "دَارُ",
+  "kind": "w",
+  "ok": true,
+  "heard": [],
+  "brief": "word: natural madd, soft, not over-stretched"
+ },
+ "w-062c-0650-062f-064e-0627-0631-064f": {
+  "text": "جِدَارُ",
+  "kind": "w",
+  "ok": true,
+  "heard": [],
+  "brief": "word: natural madd, soft, not over-stretched"
+ },
+ "w-0639-064e-0627-0644-0650-0645-064f": {
+  "text": "عَالِمُ",
+  "kind": "w",
+  "ok": true,
+  "heard": [],
+  "brief": "word: natural madd, soft, not over-stretched"
+ },
+ "w-0641-064e-0631-064e-0627-0634-064e-0629-064f": {
+  "text": "فَرَاشَةُ",
+  "kind": "w",
+  "ok": true,
+  "heard": [],
+  "brief": "word: natural madd, soft, not over-stretched"
+ },
+ "w-0632-064e-0631-064e-0627-0641-064e-0629-064f": {
+  "text": "زَرَافَةُ",
+  "kind": "w",
+  "ok": true,
+  "heard": [],
+  "brief": "word: natural madd, soft, not over-stretched"
+ },
+ "w-062d-064f-0648-062a-064f": {
+  "text": "حُوتُ",
+  "kind": "w",
+  "ok": true,
+  "heard": [],
+  "brief": "word: natural madd, soft, not over-stretched"
+ },
+ "w-062b-064f-0648-0645-064f": {
+  "text": "ثُومُ",
+  "kind": "w",
+  "ok": true,
+  "heard": [],
+  "brief": "word: natural madd, soft, not over-stretched"
+ },
+ "w-0641-064f-0648-0644-064f": {
+  "text": "فُولُ",
+  "kind": "w",
+  "ok": true,
+  "heard": [],
+  "brief": "word: natural madd, soft, not over-stretched"
+ },
+ "w-0637-064f-064a-064f-0648-0631-064f": {
+  "text": "طُيُورُ",
+  "kind": "w",
+  "ok": true,
+  "heard": [],
+  "brief": "word: natural madd, soft, not over-stretched"
+ },
+ "w-0639-064f-0635-0652-0641-064f-0648-0631-064f": {
+  "text": "عُصْفُورُ",
+  "kind": "w",
+  "ok": true,
+  "heard": [],
+  "brief": "word: natural madd, soft, not over-stretched"
+ },
+ "w-0642-064f-0631-064f-0648-062f-064f": {
+  "text": "قُرُودُ",
+  "kind": "w",
+  "ok": true,
+  "heard": [],
+  "brief": "word: natural madd, soft, not over-stretched"
+ },
+ "w-062e-064e-0631-064f-0648-0641-064f": {
+  "text": "خَرُوفُ",
+  "kind": "w",
+  "ok": true,
+  "heard": [],
+  "brief": "word: natural madd, soft, not over-stretched"
+ },
+ "w-0633-064e-0631-0650-064a-0631-064f": {
+  "text": "سَرِيرُ",
+  "kind": "w",
+  "ok": true,
+  "heard": [],
+  "brief": "word: natural madd, soft, not over-stretched"
+ },
+ "w-0637-064e-0631-0650-064a-0642-064f": {
+  "text": "طَرِيقُ",
+  "kind": "w",
+  "ok": true,
+  "heard": [],
+  "brief": "word: natural madd, soft, not over-stretched"
+ },
+ "w-0642-064e-0631-0650-064a-0628-064f": {
+  "text": "قَرِيبُ",
+  "kind": "w",
+  "ok": true,
+  "heard": [],
+  "brief": "word: natural madd, soft, not over-stretched"
+ },
+ "w-0628-064e-0631-0650-064a-062f-064f": {
+  "text": "بَرِيدُ",
+  "kind": "w",
+  "ok": true,
+  "heard": [],
+  "brief": "word: natural madd, soft, not over-stretched"
+ },
+ "w-0637-064e-0648-0650-064a-0644-064f": {
+  "text": "طَوِيلُ",
+  "kind": "w",
+  "ok": true,
+  "heard": [],
+  "brief": "word: natural madd, soft, not over-stretched"
+ },
+ "w-0633-064e-0631-0650-064a-0639-064f": {
+  "text": "سَرِيعُ",
+  "kind": "w",
+  "ok": true,
+  "heard": [],
+  "brief": "word: natural madd, soft, not over-stretched"
  }
 }

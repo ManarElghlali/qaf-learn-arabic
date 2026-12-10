@@ -1,5 +1,5 @@
 # Targeted re-record of owner-flagged unit clips with a delivery brief (soft / emphasised / natural long / tanween).
-# Usage: SET=short|long|tanween|reading python3 regen_targeted.py [sounds...]  -> accepted takes land in /tmp/audit-soft/<kind>-<key>.mp3 (u = isolated sound, w = whole word) for inspection before install.
+# Usage: SET=short|long|tanween|reading|maddread python3 regen_targeted.py [sounds...]  -> accepted takes land in /tmp/audit-soft/<kind>-<key>.mp3 (u = isolated sound, w = whole word) for inspection before install.
 # Same voice, model and two-listener acceptance as regen.py. Never list the owner's own shaddah recordings here.
 import json,base64,os,requests,subprocess,re,sys,concurrent.futures as cf,time
 K=os.environ['LOVABLE_API_KEY'];N='/tmp/audit-soft';os.makedirs(N,exist_ok=True)
@@ -10,12 +10,15 @@ LONG="Long vowel (madd, two counts): the vowel is clearly long but only naturall
 def tanween(t,spoken):
   return f"Tanween: pronounce {t} exactly as {spoken}: the consonant with its short vowel, immediately followed by one clear final n sound. Do not add any vowel after the n, do not omit the n, and do not say the letter name or a full word. Speak once, clearly, softly and naturally at normal speaking pace."
 WORD="Whole word: read it once, exactly as vowelled, as one smooth continuous word at natural normal speed. Pronounce every vowel mark exactly as written even if the dictionary form differs, do not add ال, and pronounce the final vowel. Deliver it softly, gently and clearly in a calm, relaxed, natural voice: no emphasis or stress on any syllable, no heavy, dramatic, harsh or exaggerated tone, no stretched vowels."
+MADDW="Whole word containing a long vowel (madd): read it once, exactly as vowelled, as one smooth continuous word at natural normal speaking speed. Pronounce every letter properly and every vowel mark exactly as written, do not add ال, and pronounce the final vowel. The long vowel must be clearly long but only naturally long, as in everyday speech (about twice a short vowel): do not over-stretch, drag, sing or chant it; short vowels stay short. Soft, gentle, clear, calm voice with no emphasis or stress on any syllable."
+WORDS=(WORD,MADDW)
 SETS={"short":[(t,SOFT) for t in "رَ سَ شَ صَ رُ أِ صِ".split()]+[(t,SUK) for t in "أْ بْ جْ حْ دْ ضْ قْ".split()],
       "long":[(t,LONG) for t in "ثَا دَا عَا يَا ذَا فُو كُو يُو بُو ثُو شُو جِي ذِي عِي هِي".split()],
       "reading":[(t,SOFT) for t in "لَ مَ".split()]+[(t,WORD) for t in "رَجُلُ عِنَبُ عَسَلُ شَجَرُ بَقَرُ".split()],
+      "maddread":[(t,LONG) for t in "رَا رُو حُو رِي وِي".split()]+[(t,MADDW) for t in "طَعَامُ دَارُ جِدَارُ عَالِمُ فَرَاشَةُ زَرَافَةُ حُوتُ ثُومُ فُولُ طُيُورُ عُصْفُورُ قُرُودُ خَرُوفُ سَرِيرُ طَرِيقُ قَرِيبُ بَرِيدُ طَوِيلُ سَرِيعُ".split()],
       "tanween":[(t,tanween(t,spoken)) for t,spoken in [("أٌ","أُنْ"),("صٌ","صُنْ"),("ضٌ","ضُنْ"),("غٌ","غُنْ"),("زٍ","زِنْ")]]}
 T=SETS[os.environ.get('SET','short')]
-LEN={LONG:(0.55,1.0)}  # spoken length in seconds a take must fall in before any listener hears it
+LEN={LONG:(0.55,1.0),MADDW:(0.6,1.5)}  # spoken length in seconds a take must fall in before any listener hears it
 if len(sys.argv)>1: T=[x for x in T if x[0] in sys.argv[1:]]
 SYS=("You are a strict Arabic phonetics reviewer auditing a children's reading app. You get a short teacher recording and the exact Arabic text it must say: usually one isolated sound (letter + mark), sometimes a whole word when the request says so. Report what you hear in fully vowelled Arabic, then judge: exact consonant (correct makhraj, e.g. ص vs س, ض vs د, ق vs ك), exact vowel or sukoon, nothing extra (no letter name, no extra syllable, no cut-off). "
      "Sukoon = the consonant alone with no vowel; a brief qalqalah release on ق ط ب ج د is correct and is NOT a vowel, and a very short neutral onset needed to make a stop audible is acceptable only if no clear vowel is heard. A long vowel (madd) must be heard as clearly long, never as a short vowel, and never over-stretched, sung or dragged. Also judge delivery against the brief given. match=true only if both pronunciation and delivery are right.")
@@ -24,7 +27,7 @@ def vol(f):
   o=subprocess.run(['ffmpeg','-hide_banner','-i',f,'-af','volumedetect','-f','null','-'],capture_output=True,text=True).stderr
   return float(re.search(r'mean_volume: ([-0-9.]+)',o).group(1)),float(re.search(r'max_volume: ([-0-9.]+)',o).group(1))
 def tts(t,rule,a):
-  k='w' if rule is WORD else 'u'
+  k='w' if rule in WORDS else 'u'
   p=f"Read only this single Arabic word, once, like a calm female teacher. Say nothing else. {rule} Word: {t}" if k=='w' else f"Say only this one isolated Arabic sound, once, like a calm female teacher. Do not say the letter's name or any other words. {rule} Sound: {t}"
   x=requests.post("https://ai.gateway.lovable.dev/v1/audio/speech",headers={"Authorization":"Bearer "+K},json={"model":"google/gemini-3.1-flash-tts-preview","stream_format":"audio","contents":[{"role":"user","parts":[{"text":p}]}],"generationConfig":{"responseModalities":["AUDIO"],"speechConfig":{"voiceConfig":{"prebuiltVoiceConfig":{"voiceName":"Kore"}}}}},timeout=150)
   if x.status_code==402: raise SystemExit('credits')
@@ -42,7 +45,7 @@ def review(m,t,rule,f):
   b=base64.b64encode(open(f,'rb').read()).decode()
   for a in range(3):
     try:
-      x=requests.post("https://ai.gateway.lovable.dev/v1/chat/completions",headers={"Authorization":"Bearer "+K},json={"model":m,"messages":[{"role":"system","content":SYS},{"role":"user","content":[{"type":"text","text":("Expected whole word (spoken once, continuously; judge every letter and every vowel mark, including the final vowel): " if rule is WORD else "Expected sound: ")+f"{t}\nDelivery brief: {rule}"},{"type":"input_audio","input_audio":{"data":b,"format":"mp3"}}]}],"response_format":{"type":"json_schema","json_schema":{"name":"a","strict":True,"schema":SC}}},timeout=150)
+      x=requests.post("https://ai.gateway.lovable.dev/v1/chat/completions",headers={"Authorization":"Bearer "+K},json={"model":m,"messages":[{"role":"system","content":SYS},{"role":"user","content":[{"type":"text","text":("Expected whole word (spoken once, continuously; judge every letter and every vowel mark, including the final vowel): " if rule in WORDS else "Expected sound: ")+f"{t}\nDelivery brief: {rule}"},{"type":"input_audio","input_audio":{"data":b,"format":"mp3"}}]}],"response_format":{"type":"json_schema","json_schema":{"name":"a","strict":True,"schema":SC}}},timeout=150)
       if x.status_code==402: raise SystemExit('credits')
       if x.status_code==200: return json.loads(x.json()['choices'][0]['message']['content'])
     except SystemExit: raise
@@ -58,7 +61,7 @@ def go(it):
     if v['match']: v2=review("google/gemini-3.8-flash",t,rule,f)
     else: v2=None
     if v['match'] and v2['match']:
-      os.replace(f,f"{N}/{'w' if rule is WORD else 'u'}-{key(t)}.mp3"); out["ok"]=True; out["take"]=a; break
+      os.replace(f,f"{N}/{'w' if rule in WORDS else 'u'}-{key(t)}.mp3"); out["ok"]=True; out["take"]=a; break
     out["tries"].append((v2 or v)['heard']+" | "+(v2 or v)['issues'][:120])
   return out
 with cf.ThreadPoolExecutor(7) as ex: R=list(ex.map(go,T))
