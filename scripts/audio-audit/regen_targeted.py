@@ -19,6 +19,7 @@ def shtan(t,spoken,latin):
   SAY[t]=spoken
   return f"Doubled consonant with a final n: say exactly {spoken} ({latin}). Begin directly on the consonant and hold it clearly longer than a single consonant, about twice as long, as one continuous doubled sound with no vowel before it and no gap; then its short vowel exactly as marked; then one clear final n. Nothing after the n. Never say the name of a letter or of a mark, and no full word. Speak once, clearly, softly and naturally, not forced or exaggerated."
 WORDS=(WORD,MADDW,TWW,TWM,SHW)
+SAY["سُم\u0651\u064b\u0627"]="سُمَّنْ"  # owner: the ending must be heard as مَّنْ (doubled m, short a, clear n)
 SETS={"short":[(t,SOFT) for t in "رَ سَ شَ صَ رُ أِ صِ".split()]+[(t,SUK) for t in "أْ بْ جْ حْ دْ ضْ قْ".split()],
       "long":[(t,LONG) for t in "ثَا دَا عَا يَا ذَا فُو كُو يُو بُو ثُو شُو جِي ذِي عِي هِي".split()],
       "reading":[(t,SOFT) for t in "لَ مَ".split()]+[(t,WORD) for t in "رَجُلُ عِنَبُ عَسَلُ شَجَرُ بَقَرُ".split()],
@@ -38,7 +39,7 @@ def vol(f):
   return float(re.search(r'mean_volume: ([-0-9.]+)',o).group(1)),float(re.search(r'max_volume: ([-0-9.]+)',o).group(1))
 def tts(t,rule,a):
   k='w' if rule in WORDS else 'u'
-  p=f"Read only this single Arabic word, once, like a calm female teacher. Say nothing else. {rule} Word: {t}" if k=='w' else f"Say only this one isolated Arabic sound, once, like a calm female teacher. Do not say the letter's name or any other words. {rule} Sound: {SAY.get(t,t)}"
+  p=f"Read only this single Arabic word, once, like a calm female teacher. Say nothing else. {rule} Word: {SAY.get(t,t)}" if k=='w' else f"Say only this one isolated Arabic sound, once, like a calm female teacher. Do not say the letter's name or any other words. {rule} Sound: {SAY.get(t,t)}"
   x=requests.post("https://ai.gateway.lovable.dev/v1/audio/speech",headers={"Authorization":"Bearer "+K},json={"model":"google/gemini-3.1-flash-tts-preview","stream_format":"audio","contents":[{"role":"user","parts":[{"text":p}]}],"generationConfig":{"responseModalities":["AUDIO"],"speechConfig":{"voiceConfig":{"prebuiltVoiceConfig":{"voiceName":"Kore"}}}}},timeout=150)
   if x.status_code==402: raise SystemExit('credits')
   if x.status_code!=200: return None

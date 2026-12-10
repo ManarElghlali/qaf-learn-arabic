@@ -4,7 +4,7 @@ os.environ['SET']='shadtan'; sys.argv=sys.argv[:1]
 src=open('/dev-server/scripts/audio-audit/regen_targeted.py').read()
 exec(src[:src.index('with cf.ThreadPoolExecutor')])
 S='\u0651'
-C=[(f"م{S}\u064b\u0627",f"سُم{S}\u064b\u0627",0.45),(f"م{S}\u064c",f"أُم{S}\u064c",0.25),(f"ش{S}\u064c",f"عُش{S}\u064c",0.30),(f"ط{S}\u064d",f"خَط{S}\u064d",0.46),(f"ب{S}\u064d",f"دُب{S}\u064d",0.56),(f"خ{S}\u064d",f"فَخ{S}\u064d",0.335)]
+C=[(f"م{S}\u064b\u0627",f"سُم{S}\u064b\u0627",0.37),(f"م{S}\u064c",f"أُم{S}\u064c",0.25),(f"ش{S}\u064c",f"عُش{S}\u064c",0.30),(f"ط{S}\u064d",f"خَط{S}\u064d",0.46),(f"ب{S}\u064d",f"دُب{S}\u064d",0.56),(f"خ{S}\u064d",f"فَخ{S}\u064d",0.335)]
 rules=dict(T)
 for u,w,t0 in C:
     src_=f"{N}/w-{key(w)}.mp3"; m=f"/tmp/audit-soft/cut-{key(u)}.wav"; o=f"/tmp/audit-soft/cut-u-{key(u)}.mp3"
