@@ -4,7 +4,7 @@ import { Check, RotateCcw, Volume2, X } from "lucide-react";
 import { Ar } from "@/components/AppShell";
 import { Button } from "@/components/ui/button";
 import { WordIllustration } from "@/components/WordIllustration";
-import { playUnit, playWord } from "@/lib/audio";
+import { playUnit, playWord, playQuizFeedback } from "@/lib/audio";
 import { shuffle, type Word } from "@/lib/words";
 
 export type QuizMode = "build" | "listen" | "picture";
@@ -28,7 +28,7 @@ export function PickQuestion({ w, opts, mode, onDone }: { w: Word; opts: Word[];
           const state = correct ? "border-primary bg-primary text-primary-foreground hover:bg-primary hover:text-primary-foreground" : wrong ? "border-destructive bg-error-soft text-destructive" : sel !== null ? "border-border bg-muted text-muted-foreground" : "border-border bg-card text-primary";
           return (
             <Button variant="outline" key={o.id} aria-pressed={sel === o.id} disabled={sel !== null}
-              onClick={() => { setSel(o.id); onDone(o.id === w.id); }}
+              onClick={() => { if (sel !== null) return; setSel(o.id); playQuizFeedback(o.id === w.id); onDone(o.id === w.id); }}
               className={`answer-button relative w-full border disabled:opacity-100 ${state}`}>
               <Ar>{o.ar}</Ar>{correct && <Check className="absolute right-5 size-5" />}{wrong && <X className="absolute right-5 size-5" />}
             </Button>
@@ -55,7 +55,7 @@ export function BuildQuestion({ w, words, onDone }: { w: Word; words: Word[]; on
     setPicked(next);
     if (next.length === w.units.length) {
       const ok = next.map((p) => p.u).join("") === w.units.join("");
-      setRes(ok); onDone(ok);
+      setRes(ok); playQuizFeedback(ok); onDone(ok);
     }
   };
   return (

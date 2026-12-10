@@ -1,3 +1,8 @@
+# Quiz feedback sounds
+- [x] Create two original soft 3.2-second chimes and bundle them with CDN fallbacks.
+- [x] Add instant correct/wrong feedback to all quiz modes and the onboarding quiz, without changing scoring.
+- [x] Verified correct/wrong playback at 3.2 seconds and quiet volume, Continue interruption, all quiz modes/onboarding tests; 125 tests pass.
+
 # Next Codemagic store builds
 - [x] Set iOS version 1.0 build 11 and Android version code 11, retaining Android version name 1.0.2.
 - [x] Production-mode native bundle verified: all 310 bundled recordings match byte-for-byte (295 files + 15 embedded clips), preview unlock marker absent, 130 regression tests pass.

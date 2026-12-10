@@ -79,6 +79,35 @@ export const playUnit = (unit: string) => play("u", unit, UNIT_RATE);
 /** Plays the whole vocalised word as one continuous word. */
 export const playWord = (word: string) => play("w", word, WORD_RATE);
 
+const feedbackUrl = (correct: boolean) => {
+  const base = `../assets/audio/quiz-${correct ? "correct" : "try-again"}.mp3`;
+  return files[base] ?? (stored[`${base}.asset.json`] ? absolute(stored[`${base}.asset.json`]!.url) : undefined);
+};
+
+/** Quiet, non-spoken feedback uses the same channel as teaching audio. */
+export function playQuizFeedback(correct: boolean) {
+  if (typeof window === "undefined") return;
+  stopAudio();
+  const src = feedbackUrl(correct);
+  if (!src) return;
+  const a = makeAudio(src, "w");
+  a.volume = 0.45;
+  current = a;
+  a.onerror = () => { if (current === a) current = null; };
+  void a.play().catch(() => { if (current === a) current = null; });
+}
+
+/** Preload both tiny bundled clips before an answer is tapped. */
+export function preloadQuizFeedback() {
+  if (typeof window === "undefined") return;
+  for (const correct of [true, false]) {
+    const src = feedbackUrl(correct);
+    if (src && !cache.has(src)) {
+      const a = new Audio(src); a.preload = "auto"; a.load(); cache.set(src, a);
+    }
+  }
+}
+
 /** Plays several sound units one after another (e.g. بَ then بِ) without overlap. */
 export function playUnits(units: string[]) {
   if (typeof window === "undefined" || !units.length) return;

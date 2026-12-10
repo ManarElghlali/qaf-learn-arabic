@@ -5,7 +5,7 @@ import { Ar } from "@/components/AppShell";
 import { Button } from "@/components/ui/button";
 import { WordIllustration } from "@/components/WordIllustration";
 import achievement from "@/assets/onboarding/achievement.jpg";
-import { playUnit, playWord, stopAudio } from "@/lib/audio";
+import { playUnit, playWord, stopAudio, playQuizFeedback, preloadQuizFeedback } from "@/lib/audio";
 import { WORDS } from "@/lib/words";
 import { patchOnboarding, recordFirstCorrect, type Level } from "@/lib/onboarding";
 
@@ -34,7 +34,7 @@ export function FirstQuiz({ level, onFinish }: { level: Level | undefined; onFin
   const q = qs[n];
   const hear = () => { if (!q) return; if (q.kind === "sound") playUnit(q.answer); else playWord(q.answer); };
   useEffect(() => { if (!q) return undefined; const t = setTimeout(hear, 300); return () => clearTimeout(t); }, [n]); // eslint-disable-line react-hooks/exhaustive-deps
-  useEffect(() => () => stopAudio(), []);
+  useEffect(() => { preloadQuizFeedback(); return () => stopAudio(); }, []);
 
   if (!q) {
     return (
@@ -57,10 +57,10 @@ export function FirstQuiz({ level, onFinish }: { level: Level | undefined; onFin
 
   const choose = (c: string) => {
     if (solved || wrong.includes(c)) return;
+    playQuizFeedback(c === q.answer);
     if (c === q.answer) {
       setSolved(true);
       if (wrong.length === 0) recordFirstCorrect();
-      if (q.kind === "sound") playUnit(c); else playWord(c);
     } else setWrong((w) => [...w, c]);
   };
   const next = () => { stopAudio(); setWrong([]); setSolved(false); setN(n + 1); if (n + 1 === qs.length) patchOnboarding({ firstQuizDone: true }); };

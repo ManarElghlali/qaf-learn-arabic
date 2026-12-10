@@ -10,7 +10,7 @@ import { UnitLocked } from "@/components/LessonSwitch";
 import { update, useLoadedProgress } from "@/lib/progress";
 import { Link } from "@tanstack/react-router";
 import { Trophy } from "lucide-react";
-import { stopAudio } from "@/lib/audio";
+import { stopAudio, preloadQuizFeedback } from "@/lib/audio";
 import { Button } from "@/components/ui/button";
 import { useAccess, canOpenUnit, FREE_QUIZZES, FREE_QUIZ_LENGTH, freeQuizOpen, markFreeQuiz, useFreeQuizzes, type FreeQuizMode } from "@/lib/access";
 import { PremiumLocked } from "@/components/PremiumLock";
@@ -89,7 +89,7 @@ function Quiz({ lesson, words: WORDS, label, forced, length, onFinish, freeN }: 
     const mode: QuizMode = forced && forced !== "mixed" ? forced : MODES[n % 3] ?? "build";
     return { w, mode, opts: shuffle([w, ...shuffle(WORDS.filter((x) => x.id !== w.id)).slice(0, 3)]) };
   }, [n, deck, forced, WORDS]);
-  useEffect(() => () => stopAudio(), []);
+  useEffect(() => { preloadQuizFeedback(); return () => stopAudio(); }, []);
   const done = (ok: boolean) => {
     if (!q || answered) return;
     setAnswered(true);
