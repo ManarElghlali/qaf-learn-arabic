@@ -30,7 +30,7 @@ const raw: [string, string, string, string][] = [
   ["بَصَلًا", "بَ صَ لًا", "basalan", "An onion"],
   ["مَاءً", "مَا ءً", "maa'an", "Water"],
   ["سَمَاءً", "سَ مَا ءً", "samaa'an", "Sky"],
-  ["دَوَاءً", "دَ وَ اءً", "dawaa'an", "Medicine"],
+  ["دَوَاءً", "دَ وَا ءً", "dawaa'an", "Medicine"],
   ["هَوَاءً", "هَ وَا ءً", "hawaa'an", "Air"],
 ];
 
