@@ -28,6 +28,7 @@
 - Owner monitoring (receipt diagnostics, spend report) requires the QAF_ADMIN_TOKEN bearer via src/lib/admin-auth.server.ts; endpoints stay closed when it is unset.
 - Reminders are scheduled only through src/lib/reminders.ts (local notifications, permission after explanation).
 - Native: `bun run build:native` runs a CAPACITOR=1 vite build and syncs .output/public to Capacitor; shells call the checker via VITE_API_BASE with CORS for capacitor/https localhost.
+- Native packaging explicitly uses Vite production mode so the preview-only Premium unlock cannot enter store builds.
 - Codemagic iOS publishing uses a named App Store Connect integration for signing/upload and submits only to TestFlight, keeping credentials outside source and production release manual.
 - Free vs Premium is decided only in src/lib/access.ts and re-checked server-side in check-reading.
 - Premium unlocks come only from a server-signed Ed25519 pass (QAF_PASS_PRIVATE_KEY) bound to the device hash; entitlements are written only by verify-receipt after store verification (iOS signed JWS chained to Apple Root G3, never bare transaction IDs; one phone per subscription).

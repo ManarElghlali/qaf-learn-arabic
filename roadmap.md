@@ -1,3 +1,8 @@
+# Next Codemagic store builds
+- [x] Set iOS version 1.0 build 11 and Android version code 11, retaining Android version name 1.0.2.
+- [x] Production-mode native bundle verified: all 310 bundled recordings match byte-for-byte (295 files + 15 embedded clips), preview unlock marker absent, 130 regression tests pass.
+- [ ] Run signed iOS/Android workflows in Codemagic — requires access to the user's Codemagic account; store release remains manual.
+
 # Security and cost controls (Nov 19)
 - [x] Enforce the 5 free lifetime checks in the live app now (user said "Right now").
 - [x] AI spending budget ($50/month), daily cap, emergency off switch, admin report.
